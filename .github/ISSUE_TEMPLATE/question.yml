@@ -1,0 +1,30 @@
+name: Get help with GhostFrame
+description: Ask a question or report a problem
+labels: ["support"]
+body:
+  - type: markdown
+    attributes:
+      value: "**Everyone can see this page.** Please leave out private photos, your email address and purchase details."
+  - type: dropdown
+    id: phone
+    attributes:
+      label: Which phone do you have?
+      options: [iPhone, Android]
+    validations: { required: true }
+  - type: dropdown
+    id: topic
+    attributes:
+      label: What is it about?
+      options: [Camera or lining up, Videos and sharing, Photos and dates, Pro or ads, Privacy, An idea, Something else]
+    validations: { required: true }
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      description: Tell us what you tried and what you saw.
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: Phone model and software version
+      placeholder: "For example, iPhone 16 with iOS 26.2"
