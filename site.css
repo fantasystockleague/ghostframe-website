@@ -11,7 +11,19 @@ h2 { margin: 48px 0 8px; font-size: 1.45rem; line-height: 1.25; }
 .lead { color: var(--soft); font-size: 1.2rem; max-width: 34ch; margin: 0; }
 .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 48px; align-items: center; padding: 32px 0; }
 .finder { position: relative; aspect-ratio: 3 / 4; max-width: 340px; width: 100%; margin: 0 auto; border-radius: 28px; overflow: hidden; background: var(--panel); touch-action: none; }
-.finder svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.finder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.finder .ghost { opacity: .5; transform: scale(1.3); }
+.split { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; margin-top: 56px; }
+.split h2 { margin-top: 0; font-size: 2rem; }
+.split label { margin-left: 0; }
+.wipe { --at: 50%; position: relative; aspect-ratio: 3 / 4; width: 100%; max-width: 340px; margin: 0 auto; border-radius: 28px; overflow: hidden; }
+.wipe img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.wipe #before { clip-path: inset(0 calc(100% - var(--at)) 0 0); }
+.wipe span { position: absolute; inset: 0 auto 0 var(--at); width: 4px; margin-left: -2px; background: #fff; }
+.screens { display: flex; gap: 20px; overflow-x: auto; padding: 12px 0 16px; scroll-snap-type: x proximity; }
+.screens figure { flex: 0 0 220px; margin: 0; scroll-snap-align: start; }
+.screens img { width: 100%; height: auto; aspect-ratio: 520 / 1045; border-radius: 26px; border: 1px solid #243036; display: block; }
+.screens figcaption { margin-top: 10px; color: var(--soft); font-size: .95rem; }
 .finder output { position: absolute; left: 50%; bottom: 16px; transform: translateX(-50%); padding: 6px 14px; border-radius: 99px; background: rgb(0 0 0 / .6); font-weight: 600; font-size: .95rem; white-space: nowrap; }
 .finder.locked { box-shadow: inset 0 0 0 5px #59f280; }
 .finder.locked output { color: #59f280; }
@@ -22,4 +34,5 @@ article h1 { font-size: 2.4rem; }
 label { display: block; margin: 16px auto 0; max-width: 340px; color: var(--soft); font-size: .95rem; }
 input[type=range] { width: 100%; accent-color: var(--accent); }
 footer { color: var(--soft); border-top: 1px solid #243036; margin-top: 64px; font-size: .95rem; }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; gap: 32px; } }
+.finder.locked::after { content: ""; position: absolute; inset: 0; border: 5px solid #59f280; border-radius: 28px; }
+@media (max-width: 760px) { .hero, .split { grid-template-columns: 1fr; gap: 32px; } }
