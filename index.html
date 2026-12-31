@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostFrame: shoot the same photo again</title>
+<meta name="description" content="Line up a new photo with an old one, then share the change as a video. Coming soon to iPhone and Android.">
+<meta property="og:title" content="GhostFrame: shoot the same photo again">
+<meta property="og:description" content="Line up a new photo with an old one, then share the change as a video. Coming soon to iPhone and Android.">
+<meta property="og:image" content="https://fantasystockleague.github.io/ghostframe-website/share.png">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header>
+<a class="brand" href="./"><img src="icon-180.png" alt="">GhostFrame</a>
+<a href="support.html">Support</a>
+<a href="privacy.html">Privacy</a>
+</header>
+<main>
+<section class="hero">
+<div>
+<h1>Shoot the same photo again</h1>
+<p class="lead">GhostFrame lays your old photo over the camera, so the new one lines up. Then it turns the two into a video.</p>
+<p><strong>Coming soon to iPhone and Android.</strong></p>
+</div>
+<div>
+<div class="finder" id="finder">
+<svg viewBox="0 0 300 400" aria-hidden="true">
+<g stroke="#26343b" stroke-width="2"><path d="M100 0V400M200 0V400M0 133H300M0 267H300"/></g>
+<g fill="#7dedf2" fill-opacity=".45"><circle cx="150" cy="150" r="42"/><path d="M66,310 v-30 a84,68 0 0 1 168,0 v30 a12,12 0 0 1 -12,12 h-144 a12,12 0 0 1 -12,-12z"/></g>
+<g id="live" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"><circle cx="150" cy="150" r="42"/><path d="M66,310 v-30 a84,68 0 0 1 168,0 v30 a12,12 0 0 1 -12,12 h-144 a12,12 0 0 1 -12,-12z"/></g>
+</svg>
+<output id="hint">Aim left</output>
+</div>
+<label>Move the camera until it locks<input type="range" id="aim" min="-60" max="60" value="48"></label>
+</div>
+</section>
+<section class="row">
+<div><h2>See where to stand</h2><p>Your last shot shows through as a faint photo, an outline, or an X-ray that turns black when you match it.</p></div>
+<div><h2>Feel it lock</h2><p>GhostFrame finds the same scene, even in different light. Your phone buzzes when you’re lined up, and can take the photo for you.</p></div>
+<div><h2>Share the change</h2><p>Make a wipe, a morph, a side-by-side, a loop or a flipbook, with dates if you want them.</p></div>
+</section>
+<section>
+<h2>Your photos stay on your phone</h2>
+<p>There’s no account and no upload. See the <a href="privacy.html">privacy policy</a>.</p>
+</section>
+<script>
+const aim = document.getElementById("aim"), live = document.getElementById("live");
+const hint = document.getElementById("hint"), finder = document.getElementById("finder");
+function update() {
+  const x = Number(aim.value), locked = Math.abs(x) <= 4;
+  live.setAttribute("transform", `translate(${x} ${x * 0.25})`);
+  hint.textContent = locked ? "Locked" : x > 0 ? "Aim right" : "Aim left";
+  finder.classList.toggle("locked", locked);
+}
+aim.addEventListener("input", update);
+update();
+</script>
+</main>
+<footer>© 2026 GhostFrame · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></footer>
+</body>
+</html>
